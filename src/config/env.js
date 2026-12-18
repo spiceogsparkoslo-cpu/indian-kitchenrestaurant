@@ -14,7 +14,9 @@ if (nodeEnv === 'production' && (jwtSecret.length < 32 || jwtSecret.includes('ch
 
 module.exports = {
   nodeEnv,
-  port: num('PORT', 3000),
+  // process.env.PORT from the host wins (dotenv never overrides it). Some hosts (IIS/iisnode, Passenger)
+  // pass a pipe/socket name instead of a number – keep that as a string so app.listen() accepts it.
+  port: E.PORT && Number.isNaN(Number(E.PORT)) ? E.PORT : num('PORT', 3000),
   jwtSecret,
   frontendUrl: str('FRONTEND_URL', 'http://localhost:4200'),
   apiUrl: str('API_URL', 'http://localhost:3000'),
