@@ -18,7 +18,10 @@ module.exports = {
   // pass a pipe/socket name instead of a number – keep that as a string so app.listen() accepts it.
   port: E.PORT && Number.isNaN(Number(E.PORT)) ? E.PORT : num('PORT', 3000),
   jwtSecret,
-  frontendUrl: str('FRONTEND_URL', 'http://localhost:4200'),
+  // FRONTEND_URL may list several website addresses separated by commas (all are allowed by CORS);
+  // the first one is used in links and redirects (login, payments).
+  frontendUrls: str('FRONTEND_URL', 'http://localhost:4200').split(',').map((s) => s.trim().replace(/\/+$/, '')).filter(Boolean),
+  get frontendUrl() { return this.frontendUrls[0]; },
   apiUrl: str('API_URL', 'http://localhost:3000'),
   jsonLimit: str('JSON_BODY_LIMIT', '100kb'),        // max size of a JSON request body
   timezone: str('RESTAURANT_TIMEZONE', 'Europe/Oslo'), // opening hours + time slots are in this timezone

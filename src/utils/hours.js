@@ -4,18 +4,19 @@ const env = require('../config/env');
 
 // day of week (0 = Sunday) -> [open, close]
 const HOURS = {
-  0: ['14:00', '20:00'], // Søndag
-  1: ['14:00', '21:00'], // Mandag
-  2: ['14:00', '21:00'], // Tirsdag
-  3: ['14:00', '21:00'], // Onsdag
-  4: ['14:00', '21:00'], // Torsdag
-  5: ['14:00', '22:00'], // Fredag
-  6: ['14:00', '22:00'], // Lørdag
+  0: ['15:00', '21:00'], // Søndag
+  1: ['17:00', '21:00'], // Mandag
+  2: ['15:00', '21:00'], // Tirsdag
+  3: ['15:00', '21:00'], // Onsdag
+  4: ['15:00', '21:00'], // Torsdag
+  5: ['15:00', '22:00'], // Fredag
+  6: ['15:00', '22:00'], // Lørdag
 };
 const HOURS_DISPLAY = [
-  { label: 'Mandag – Torsdag', open: '14:00', close: '21:00' },
-  { label: 'Fredag – Lørdag', open: '14:00', close: '22:00' },
-  { label: 'Søndag', open: '14:00', close: '20:00' },
+  { label: 'Mandag', open: '17:00', close: '21:00' },
+  { label: 'Tirsdag – Torsdag', open: '15:00', close: '21:00' },
+  { label: 'Fredag – Lørdag', open: '15:00', close: '22:00' },
+  { label: 'Søndag', open: '15:00', close: '21:00' },
 ];
 
 const toMin = (t) => { const [h, m] = t.split(':').map(Number); return h * 60 + m; };

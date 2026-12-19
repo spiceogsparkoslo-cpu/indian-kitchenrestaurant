@@ -28,7 +28,9 @@ const reset = process.argv.includes('--reset-menu');
         catIds[cat.name] = r.insertId;
       }
       const rows = menu.items.map((it, i) => [catIds[it.cat], it.code, it.name, it.variant, it.allergens, it.price, it.desc || null, it.opt ? 1 : 0, (i + 1) * 10]);
-      await c.query('INSERT INTO menu_items (category_id, code, name, variant, allergens, price, description, requires_options, sort_order) VALUES ?', [rows]);
+      if (rows.length) {
+        await c.query('INSERT INTO menu_items (category_id, code, name, variant, allergens, price, description, requires_options, sort_order) VALUES ?', [rows]);
+      }
       console.log(`Inserted ${menu.categories.length} categories and ${rows.length} menu items.`);
     }
 
