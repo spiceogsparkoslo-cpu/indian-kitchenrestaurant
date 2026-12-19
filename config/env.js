@@ -20,7 +20,17 @@ module.exports = {
   jwtSecret,
   // FRONTEND_URL may list several website addresses separated by commas (all are allowed by CORS);
   // the first one is used in links and redirects (login, payments).
+  // Each address is also allowed with/without "www." (https://indian-kitchen.no <-> https://www.indian-kitchen.no).
   frontendUrls: str('FRONTEND_URL', 'http://localhost:4200').split(',').map((s) => s.trim().replace(/\/+$/, '')).filter(Boolean),
+  get corsOrigins() {
+    const out = new Set();
+    for (const u of this.frontendUrls) {
+      out.add(u);
+      const m = /^(https?:\/\/)(www\.)?([^/]+)$/i.exec(u);
+      if (m && !/^(localhost|\d+\.\d+\.\d+\.\d+)(:\d+)?$/i.test(m[3])) out.add(m[1] + (m[2] ? '' : 'www.') + m[3]);
+    }
+    return [...out];
+  },
   get frontendUrl() { return this.frontendUrls[0]; },
   apiUrl: str('API_URL', 'http://localhost:3000'),
   jsonLimit: str('JSON_BODY_LIMIT', '100kb'),        // max size of a JSON request body

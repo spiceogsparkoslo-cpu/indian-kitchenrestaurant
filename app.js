@@ -8,7 +8,7 @@ const { HttpError } = require('./utils/http');
 const app = express();
 app.set('trust proxy', 1);
 app.disable('x-powered-by');
-app.use(cors({ origin: env.frontendUrls }));
+app.use(cors({ origin: env.corsOrigins }));
 
 // Stripe needs the raw body – mount before the JSON parser
 app.use('/api/webhooks', require('./routes/webhook.routes'));
